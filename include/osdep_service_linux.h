@@ -16,7 +16,7 @@
 #define __OSDEP_LINUX_SERVICE_H_
 
 #include <linux/version.h>
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0) || defined(RHEL9_741))
 /* Kernel 6.16 removed the legacy timer API names. */
 #define del_timer(t)       timer_delete(t)
 #define del_timer_sync(t)  timer_delete_sync(t)
